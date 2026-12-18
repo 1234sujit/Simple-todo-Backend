@@ -16,3 +16,7 @@ jobs:
 
             - name: step 2
               run: echo "This is a simple workflow for $ENVIRONMENT environment"
+            - name: step 3
+              run: |
+                echo "Docker hub username is ${{ vars.DOCKERHUB_USERNAME }}"
+                echo "EC2 user Name is  ${{ vars.EC2_USERNAME }}"
