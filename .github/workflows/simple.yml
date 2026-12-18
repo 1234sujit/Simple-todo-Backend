@@ -3,12 +3,15 @@ name: Simple Concept Workflow
 on:
     workflow_dispatch:
 
+env:
+    APP_NAME: simple-concept
+    ENVIRONMENT: production
 
 jobs:
     learn:
         runs-on: ubuntu-latest
         steps:
-            - name: Hello World
-              run: echo "Hello World"
+            - name: Hello World froom ${{ env.APP_NAME }}
+              run: echo "Hello World from ${{ env.APP_NAME }} in ${{ env.ENVIRONMENT }} environment"
 
            
