@@ -11,7 +11,10 @@ jobs:
     learn:
         runs-on: ubuntu-latest
         steps:
-            - name: Hello World froom ${{ env.APP_NAME }}
-              run: echo "Hello World from ${{ env.APP_NAME }} in ${{ env.ENVIRONMENT }} environment"
+            - name: step 1
+              run: "Hello World from $APP_NAME"
+
+            - name: step 2
+              run: "This is a simple workflow for $ENVIRONMENT environment"
 
            
