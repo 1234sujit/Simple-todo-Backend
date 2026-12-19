@@ -46,15 +46,13 @@ jobs:
       # build docker image
       - name: Build Docker Image
         run: |
-         docker build -t ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:latest .
-         echo: "Docker image built successfully."
-         docker images
+          docker build -t ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:latest .
+          echo "Docker image built successfully."
 
       # push docker image to docker hub
       - name: Push Docker Image to Docker Hub
         run: |
           docker push ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:latest
-          echo: "Docker image pushed to Docker Hub successfully."
-          echo: "Process completed successfully."
-
+          echo "Docker image pushed to Docker Hub successfully."
+          echo "Process completed successfully."
 
