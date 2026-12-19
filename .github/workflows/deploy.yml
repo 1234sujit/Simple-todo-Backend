@@ -54,6 +54,7 @@ jobs:
       - name: Push Docker Image to Docker Hub
         run: |
           docker push ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:latest
-          echo "Docker image pushed to Docker Hub successfully."
+          echo: "Docker image pushed to Docker Hub successfully."
+          echo: "Process completed successfully."
 
 
