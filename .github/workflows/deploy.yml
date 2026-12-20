@@ -10,7 +10,7 @@ on:
 env:
   APP_NAME: todo-backend
   ENVIRONMENT: production
-  IMAGE_NAME: latest
+  IMAGE_NAME: ${{github.sha}}
   CONTAINER_NAME: todo-backend-app
 
 jobs:
