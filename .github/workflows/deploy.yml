@@ -10,6 +10,8 @@ on:
 env:
   APP_NAME: todo-backend
   ENVIRONMENT: production
+  IMAGE_NAME: latest
+  CONTAINER_NAME: todo-backend-app
 
 jobs:
 
@@ -46,13 +48,25 @@ jobs:
       # build docker image
       - name: Build Docker Image
         run: |
-          docker build -t ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:latest .
+          docker build -t ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:${{ env.IMAGE_NAME }} .
           echo "Docker image built successfully."
 
       # push docker image to docker hub
       - name: Push Docker Image to Docker Hub
         run: |
-          docker push ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:latest
+          docker push ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:${{ env.IMAGE_NAME }}
           echo "Docker image pushed to Docker Hub successfully."
           echo "Process completed successfully."
 
+      - name: Deploy on EC2 Instance
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ vars.EC2_HOST }}
+          username: ${{ vars.EC2_USERNAME }}
+          key: ${{ secrets.EC2_PASSWORD }}
+          script: |
+            docker pull ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:${{ env.IMAGE_NAME }}
+            docker stop ${{ env.CONTAINER_NAME }} || true
+            docker rm ${{ env.CONTAINER_NAME }} || true
+            docker run -d --name ${{ env.CONTAINER_NAME }} -p 8080:8080 ${{ vars.DOCKERHUB_USERNAME }}/${{ env.APP_NAME }}:${{ env.IMAGE_NAME }}
+            echo "Deployment completed successfully."
